@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-074719-CB5D-OptimalDeterminantFactorCountForDivisibleQuantumChannels",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $d$, call an integer $k$ admissible if $0\\le k<d^2$ and every infinitesimally Markovian divisible quantum channel $T:M_d(\\mathbb C)\\to M_d(\\mathbb C)$ satisfies\n$$\n0\\le \\det(T)\\le \\prod_{i=1}^{k} s_i^\\uparrow(T).\n$$\nHere $s_i^\\uparrow(T)$ are the singular values in nondecreasing order with multiplicity. Is the greatest admissible count exactly $2d-2$ in every dimension?\n\nCorollary Four dot Sixteen proves admissibility at $\\lfloor 2d-2\\sqrt{2d}+1\\rfloor$. In every dimension $d\\ge 2$, the channel in Example Four dot Seventeen violates the inequality for every $2d-2<k<d^2$. The remaining question at the proposed endpoint is universal validity at $k=2d-2$.",
+          "title": "Optimal factor count for infinitesimally Markovian divisible quantum channels",
+          "value": "An affirmative answer settles the sharp proper factor count in the authors’ necessary determinant bound in every finite dimension. A counterexample would show that the proposed endpoint fails in its dimension and leave the exact count there to be determined."
+        },
+        "zh": {
+          "statement": "对每个正整数 $d$，若整数 $k$ 满足 $0\\le k<d^2$，且每个无穷小马尔可夫可分量子信道 $T:M_d(\\mathbb C)\\to M_d(\\mathbb C)$ 都满足\n$$\n0\\le \\det(T)\\le \\prod_{i=1}^{k} s_i^\\uparrow(T),\n$$\n就称 $k$ 为可取的因子数。这里 $s_i^\\uparrow(T)$ 是按非降序排列并计重数的奇异值。每个维度中，最大的可取因子数是否恰为 $2d-2$？\n\n推论四点十六已证明 $\\lfloor 2d-2\\sqrt{2d}+1\\rfloor$ 可取。在每个 $d\\ge 2$ 的维度中，例四点十七的信道对所有 $2d-2<k<d^2$ 都违反该不等式。拟议端点的问题在于该不等式能否在 $k=2d-2$ 时对所有无穷小马尔可夫可分量子信道成立。",
+          "title": "无穷小马尔可夫可分量子信道行列式界的最优因子数",
+          "value": "若命题成立，即可确定作者的行列式必要界在所有有限维度中的最优因子数。若有反例，则可排除反例所在维度的拟议端点，该维度的精确因子数仍待确定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matthias C. Caro",
+          "Benedikt R. Graswald"
+        ],
+        "locator": "Section Five, page twenty-two, on closing the gap in Corollary Four dot Sixteen. Remark Four dot Twenty, page nineteen, identifies the proposed endpoint.",
+        "path": "README.md",
+        "prior_credit": "Caro and Graswald pose the question of closing the gap. Their corollary supplies the lower bound and their example supplies the obstruction above the proposed endpoint. Their notion of infinitesimal divisibility for quantum channels is credited to Wolf and Cirac.",
+        "revision": "224558269f34ce3668767231735af2f2a5178f1d",
+        "sha256": "98d9ab0326f1dc46228299d2c609dd2fc1805730fbe55905ec8e920b07c913d9"
+      },
+      "state": "preparing",
+      "target_digest": "87116b4895fdf6fbccbccf46b293bfa27c8b4f3efd0b89826b9b34094cf53c63"
+    }
+  }
 }
