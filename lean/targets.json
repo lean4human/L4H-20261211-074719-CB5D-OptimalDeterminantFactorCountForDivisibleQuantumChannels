@@ -24,6 +24,30 @@
           "value": "若命题成立，即可确定作者的行列式必要界在所有有限维度中的最优因子数。若有反例，则可排除反例所在维度的拟议端点，该维度的精确因子数仍待确定。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one and the empty prefix are included. Repeated and zero singular values count as separate positions. The full prefix is excluded because its product equals the modulus of the determinant.",
+        "correspondence": {
+          "conclusion": "Twice the physical dimension minus two is itself admissible and is an upper bound on all proper admissible counts. Admissibility compares the real determinant with zero and with the product of the stated number of smallest singular values.",
+          "correspondence": "The English and Chinese statements quantify the same dimensions, counts and channels. The closed divisible class, determinant, sorted spectrum, prefix product and greatest-element claim have explicit counterparts in the target.",
+          "definitions": "The finite generator form, exponential series and entrywise closure encode the closed divisible class. A unitary diagonalization specifies the sorted singular values of the channel operator on the matrix-unit basis.",
+          "hypotheses": "The dimension is a positive integer. The count is a nonnegative integer strictly below the dimension of the matrix space. The universal comparison applies to all channels in the stated closed divisible class.",
+          "reviewer": "site-review-DP1LPKhOzGdySHf-11phLtPsa1nWO-etAJ2La7lsSsU",
+          "scope": "This is the authors’ proposed optimum for the channel determinant criterion. The probability-vector conjecture and the question about a generator norm bound serve a different purpose. The search for a channel detected by the criterion and the question of sufficient criteria are separate.",
+          "source_statement": "Section Five asks to close the gap in the factor count of Corollary Four dot Sixteen. Remark Four dot Twenty explicitly identifies the still conjectural endpoint."
+        },
+        "dependencies": "The target imports Mathlib only. The source identification uses the GKLS characterization, finite-dimensional norm equivalence and the spectral theorem. The proof of the nearby probability-vector result is separate.",
+        "domains": "Natural dimensions and counts index square complex matrices and their matrix-unit bases. Tolerances, sorted singular values and the channel determinant comparison use real scalars.",
+        "evidence": {
+          "audit_sha256": "1923bf68c99a7713debacedfdaf80f16c6b1abe8a7ded14d0fd51e5c216b541f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e0a119ee5e245be2e0494a9d4ce9a7decd9bab7d194a024a802461978693609c"
+        },
+        "nonvacuity": "The identity is divisible in every allowed dimension, and the spectral theorem supplies an ascending singular-value list for every channel. The proposed count is strictly below the square of the dimension in each allowed dimension.",
+        "preparer": "site-publication-224558269f34ce3668767231735af2f2a5178f1d",
+        "reviewer": "site-review-DP1LPKhOzGdySHf-11phLtPsa1nWO-etAJ2La7lsSsU",
+        "source_sha256": "98d9ab0326f1dc46228299d2c609dd2fc1805730fbe55905ec8e920b07c913d9",
+        "target_digest": "87116b4895fdf6fbccbccf46b293bfa27c8b4f3efd0b89826b9b34094cf53c63"
+      },
       "source": {
         "authors": [
           "Matthias C. Caro",
@@ -35,7 +59,7 @@
         "revision": "224558269f34ce3668767231735af2f2a5178f1d",
         "sha256": "98d9ab0326f1dc46228299d2c609dd2fc1805730fbe55905ec8e920b07c913d9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "87116b4895fdf6fbccbccf46b293bfa27c8b4f3efd0b89826b9b34094cf53c63"
     }
   }

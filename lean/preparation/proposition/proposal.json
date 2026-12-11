@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $d$, call an integer $k$ admissible if $0\\le k<d^2$ and every infinitesimally Markovian divisible quantum channel $T:M_d(\\mathbb C)\\to M_d(\\mathbb C)$ satisfies",
+      "id": "positive-dimensions-and-channel-space",
+      "lean_fragment": "  ∀ d : ℕ, 0 < d →\n    let Index := Fin d × Fin d\n    let SmallMatrix := Matrix (Fin d) (Fin d) ℂ\n    let ChannelMatrix := Matrix Index Index ℂ\n    let matrixUnit : Index → SmallMatrix := fun ab i j =>\n      if (i, j) = ab then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A quantum channel is a complex-linear, completely positive, trace-preserving map.",
+      "id": "lindblad-generators-and-exponentials",
+      "lean_fragment": "    let isGenerator : ChannelMatrix → Prop := fun G =>\n      ∃ H : SmallMatrix, Matrix.conjTranspose H = H ∧\n        ∃ m : ℕ, ∃ jumps : Fin m → SmallMatrix,\n          ∀ u v : Index,\n            let X := matrixUnit v\n            G u v = Complex.I * (X * H - H * X) u.1 u.2 +\n              (Finset.univ : Finset (Fin m)).sum (fun t =>\n                let L := jumps t\n                let Q := Matrix.conjTranspose L * L\n                (L * X * Matrix.conjTranspose L) u.1 u.2 -\n                  (Q * X + X * Q) u.1 u.2 / 2)\n    let isGeneratorExponential : ChannelMatrix → Prop := fun E =>\n      ∃ G : ChannelMatrix, isGenerator G ∧\n        ∀ u v : Index,\n          HasSum (fun n : ℕ => (G ^ n) u v / (Nat.factorial n : ℂ)) (E u v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Infinitesimal Markovian divisibility here means membership in the norm closure of the finite products of exponentials of Lindblad generators on $M_d(\\mathbb C)$. This description follows from the authors' definition because each Lindblad generator can be divided by any positive integer and its exponential split into the corresponding factors.",
+      "id": "closure-and-infinitesimal-divisibility",
+      "lean_fragment": "    let isDivisible : ChannelMatrix → Prop := fun T =>\n      ∀ ε : ℝ, 0 < ε →\n        ∃ factors : List ChannelMatrix,\n          (∀ E ∈ factors, isGeneratorExponential E) ∧\n            ∀ u v : Index, ‖(List.prod factors) u v - T u v‖ ≤ ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $s_i^\\uparrow(T)$ are the singular values in nondecreasing order with multiplicity.",
+      "id": "ordered-singular-values",
+      "lean_fragment": "    let isSortedSpectrum : ChannelMatrix → (Fin (d * d) → ℝ) → Prop :=\n      fun T s =>\n        (∀ i, 0 ≤ s i) ∧ Monotone s ∧\n          ∃ indexEquiv : Fin (d * d) ≃ Index, ∃ U : ChannelMatrix,\n            Matrix.conjTranspose U * U = 1 ∧\n              Matrix.conjTranspose T * T =\n                U * Matrix.diagonal (fun u => (s (indexEquiv.symm u) : ℂ) ^ 2) *\n                  Matrix.conjTranspose U",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $d$, call an integer $k$ admissible if $0\\le k<d^2$ and every infinitesimally Markovian divisible quantum channel $T:M_d(\\mathbb C)\\to M_d(\\mathbb C)$ satisfies\n$$\n0\\le \\det(T)\\le \\prod_{i=1}^{k} s_i^\\uparrow(T).\n$$",
+      "id": "real-determinant-and-inequality",
+      "lean_fragment": "        ∀ T : ChannelMatrix, isDivisible T →\n          ∀ s : Fin (d * d) → ℝ, isSortedSpectrum T s →\n            ∃ detT : ℝ, Matrix.det T = (detT : ℂ) ∧\n              0 ≤ detT ∧\n                detT ≤ ((Finset.univ : Finset (Fin (d * d))).filter\n                  (fun i => i.val < k)).prod s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Singular channels in the closure are included. The full product at $k=d^2$ equals $\\lvert\\det(T)\\rvert$, so only proper prefixes are considered. The empty product is one and covers $d=1$, where the only channel is the identity and the only proper count is zero.",
+      "id": "proper-prefix-and-boundary",
+      "lean_fragment": "    let isAdmissible : ℕ → Prop := fun k =>\n      k < d * d ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the greatest admissible count exactly $2d-2$ in every dimension?\n\nCorollary Four dot Sixteen proves admissibility at $\\lfloor 2d-2\\sqrt{2d}+1\\rfloor$. In every dimension $d\\ge 2$, the channel in Example Four dot Seventeen violates the inequality for every $2d-2<k<d^2$. The remaining question at the proposed endpoint is universal validity at $k=2d-2$.",
+      "id": "greatest-endpoint",
+      "lean_fragment": "    IsGreatest {k : ℕ | isAdmissible k} (2 * d - 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-224558269f34ce3668767231735af2f2a5178f1d",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether twice the physical dimension minus two is the greatest proper count that works for every infinitesimally Markovian divisible quantum channel in each positive dimension. It includes singular limits and counts singular values in increasing order with multiplicity.",
+      "credit": "Matthias C. Caro and Benedikt R. Graswald posed the endpoint question and established the lower count and the obstruction above the proposed endpoint. The paper credits Michael M. Wolf and Juan Ignacio Cirac for infinitesimal divisibility of quantum channels.",
+      "motivation": "The determinant bound gives a test for excluding infinitesimal Markovian divisibility. The paper proves that a certain number of the smallest singular values can be used and gives examples that rule out every proper count above the proposed endpoint.",
+      "statement": "For each positive integer $d$, call an integer $k$ admissible if $0\\le k<d^2$ and every infinitesimally Markovian divisible quantum channel $T:M_d(\\mathbb C)\\to M_d(\\mathbb C)$ satisfies\n$$\n0\\le \\det(T)\\le \\prod_{i=1}^{k} s_i^\\uparrow(T).\n$$\nHere $s_i^\\uparrow(T)$ are the singular values in nondecreasing order with multiplicity. Is the greatest admissible count exactly $2d-2$ in every dimension?\n\nCorollary Four dot Sixteen proves admissibility at $\\lfloor 2d-2\\sqrt{2d}+1\\rfloor$. In every dimension $d\\ge 2$, the channel in Example Four dot Seventeen violates the inequality for every $2d-2<k<d^2$. The remaining question at the proposed endpoint is universal validity at $k=2d-2$.",
+      "title": "Optimal factor count for infinitesimally Markovian divisible quantum channels"
+    },
+    "zh": {
+      "contribution": "本题询问在每个正整数维度中，维度的两倍减二是否恰为对所有无穷小马尔可夫可分量子信道都有效的最大严格前缀长度。题目包含闭包中的奇异信道，并将奇异值按非降序排列、计入重数。",
+      "credit": "Matthias C. Caro 与 Benedikt R. Graswald 提出端点问题，证明了较低因子数的界并给出排除更大严格前缀的例子。论文将量子信道的无穷小可分性归功于 Michael M. Wolf 和 Juan Ignacio Cirac。",
+      "motivation": "行列式必要界可以用来排除无穷小马尔可夫可分性。原文证明取一定数量的最小奇异值就可得到该界，并给出例子排除超过拟议端点的所有严格前缀长度。",
+      "statement": "对每个正整数 $d$，若整数 $k$ 满足 $0\\le k<d^2$，且每个无穷小马尔可夫可分量子信道 $T:M_d(\\mathbb C)\\to M_d(\\mathbb C)$ 都满足\n$$\n0\\le \\det(T)\\le \\prod_{i=1}^{k} s_i^\\uparrow(T),\n$$\n就称 $k$ 为可取的因子数。这里 $s_i^\\uparrow(T)$ 是按非降序排列并计重数的奇异值。每个维度中，最大的可取因子数是否恰为 $2d-2$？\n\n推论四点十六已证明 $\\lfloor 2d-2\\sqrt{2d}+1\\rfloor$ 可取。在每个 $d\\ge 2$ 的维度中，例四点十七的信道对所有 $2d-2<k<d^2$ 都违反该不等式。拟议端点的问题在于该不等式能否在 $k=2d-2$ 时对所有无穷小马尔可夫可分量子信道成立。",
+      "title": "无穷小马尔可夫可分量子信道行列式界的最优因子数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-074719-CB5D-OptimalDeterminantFactorCountForDivisibleQuantumChannels",
+  "review_scope": {
+    "boundary_cases": "Dimension one and the empty prefix are included. Repeated and zero singular values count as separate positions. The full prefix is excluded because its product equals the modulus of the determinant.",
+    "correspondence": {
+      "conclusion": "Twice the physical dimension minus two is itself admissible and is an upper bound on all proper admissible counts. Admissibility compares the real determinant with zero and with the product of the stated number of smallest singular values.",
+      "correspondence": "The English and Chinese statements quantify the same dimensions, counts and channels. The closed divisible class, determinant, sorted spectrum, prefix product and greatest-element claim have explicit counterparts in the target.",
+      "definitions": "The finite generator form, exponential series and entrywise closure encode the closed divisible class. A unitary diagonalization specifies the sorted singular values of the channel operator on the matrix-unit basis.",
+      "hypotheses": "The dimension is a positive integer. The count is a nonnegative integer strictly below the dimension of the matrix space. The universal comparison applies to all channels in the stated closed divisible class.",
+      "reviewer": "site-review-DP1LPKhOzGdySHf-11phLtPsa1nWO-etAJ2La7lsSsU",
+      "scope": "This is the authors’ proposed optimum for the channel determinant criterion. The probability-vector conjecture and the question about a generator norm bound serve a different purpose. The search for a channel detected by the criterion and the question of sufficient criteria are separate.",
+      "source_statement": "Section Five asks to close the gap in the factor count of Corollary Four dot Sixteen. Remark Four dot Twenty explicitly identifies the still conjectural endpoint."
+    },
+    "dependencies": "The target imports Mathlib only. The source identification uses the GKLS characterization, finite-dimensional norm equivalence and the spectral theorem. The proof of the nearby probability-vector result is separate.",
+    "domains": "Natural dimensions and counts index square complex matrices and their matrix-unit bases. Tolerances, sorted singular values and the channel determinant comparison use real scalars.",
+    "nonvacuity": "The identity is divisible in every allowed dimension, and the spectral theorem supplies an ascending singular-value list for every channel. The proposed count is strictly below the square of the dimension in each allowed dimension.",
+    "preparer": "site-publication-224558269f34ce3668767231735af2f2a5178f1d",
+    "reviewer": "site-review-DP1LPKhOzGdySHf-11phLtPsa1nWO-etAJ2La7lsSsU",
+    "source_sha256": "98d9ab0326f1dc46228299d2c609dd2fc1805730fbe55905ec8e920b07c913d9",
+    "target_digest": "87116b4895fdf6fbccbccf46b293bfa27c8b4f3efd0b89826b9b34094cf53c63"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matthias C. Caro",
+      "Benedikt R. Graswald"
+    ],
+    "locator": "Section Five, page twenty-two, on closing the gap in Corollary Four dot Sixteen. Remark Four dot Twenty, page nineteen, identifies the proposed endpoint.",
+    "path": "README.md",
+    "prior_credit": "Caro and Graswald pose the question of closing the gap. Their corollary supplies the lower bound and their example supplies the obstruction above the proposed endpoint. Their notion of infinitesimal divisibility for quantum channels is credited to Wolf and Cirac.",
+    "revision": "224558269f34ce3668767231735af2f2a5178f1d",
+    "sha256": "98d9ab0326f1dc46228299d2c609dd2fc1805730fbe55905ec8e920b07c913d9"
+  },
+  "source_digest": "98d9ab0326f1dc46228299d2c609dd2fc1805730fbe55905ec8e920b07c913d9",
+  "sources": {
+    "README.md": {
+      "sha256": "98d9ab0326f1dc46228299d2c609dd2fc1805730fbe55905ec8e920b07c913d9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 0 < d →\n    let Index := Fin d × Fin d\n    let SmallMatrix := Matrix (Fin d) (Fin d) ℂ\n    let ChannelMatrix := Matrix Index Index ℂ\n    let matrixUnit : Index → SmallMatrix := fun ab i j =>\n      if (i, j) = ab then 1 else 0\n    let isGenerator : ChannelMatrix → Prop := fun G =>\n      ∃ H : SmallMatrix, Matrix.conjTranspose H = H ∧\n        ∃ m : ℕ, ∃ jumps : Fin m → SmallMatrix,\n          ∀ u v : Index,\n            let X := matrixUnit v\n            G u v = Complex.I * (X * H - H * X) u.1 u.2 +\n              (Finset.univ : Finset (Fin m)).sum (fun t =>\n                let L := jumps t\n                let Q := Matrix.conjTranspose L * L\n                (L * X * Matrix.conjTranspose L) u.1 u.2 -\n                  (Q * X + X * Q) u.1 u.2 / 2)\n    let isGeneratorExponential : ChannelMatrix → Prop := fun E =>\n      ∃ G : ChannelMatrix, isGenerator G ∧\n        ∀ u v : Index,\n          HasSum (fun n : ℕ => (G ^ n) u v / (Nat.factorial n : ℂ)) (E u v)\n    let isDivisible : ChannelMatrix → Prop := fun T =>\n      ∀ ε : ℝ, 0 < ε →\n        ∃ factors : List ChannelMatrix,\n          (∀ E ∈ factors, isGeneratorExponential E) ∧\n            ∀ u v : Index, ‖(List.prod factors) u v - T u v‖ ≤ ε\n    let isSortedSpectrum : ChannelMatrix → (Fin (d * d) → ℝ) → Prop :=\n      fun T s =>\n        (∀ i, 0 ≤ s i) ∧ Monotone s ∧\n          ∃ indexEquiv : Fin (d * d) ≃ Index, ∃ U : ChannelMatrix,\n            Matrix.conjTranspose U * U = 1 ∧\n              Matrix.conjTranspose T * T =\n                U * Matrix.diagonal (fun u => (s (indexEquiv.symm u) : ℂ) ^ 2) *\n                  Matrix.conjTranspose U\n    let isAdmissible : ℕ → Prop := fun k =>\n      k < d * d ∧\n        ∀ T : ChannelMatrix, isDivisible T →\n          ∀ s : Fin (d * d) → ℝ, isSortedSpectrum T s →\n            ∃ detT : ℝ, Matrix.det T = (detT : ℂ) ∧\n              0 ≤ detT ∧\n                detT ≤ ((Finset.univ : Finset (Fin (d * d))).filter\n                  (fun i => i.val < k)).prod s\n    IsGreatest {k : ℕ | isAdmissible k} (2 * d - 2)\n",
+    "state": "preparing",
+    "target_digest": "87116b4895fdf6fbccbccf46b293bfa27c8b4f3efd0b89826b9b34094cf53c63"
+  },
+  "target_id": "proposition"
+}

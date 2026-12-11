@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is included and dimension zero is excluded. There is exactly one matrix unit in dimension one.",
+      "clause": "positive-dimensions-and-channel-space",
+      "conclusion": "Every admissible count concerns that same dimension and uses the determinant and singular values of the endomorphism acting on the full matrix space.",
+      "definitions": "The ordered pair of finite indices selects each matrix unit once. A square complex matrix with those paired row and column indices represents an endomorphism of the complex matrix space.",
+      "dependencies": "The target imports Mathlib and uses finite matrices, natural indices and complex coefficients to encode the matrix space.",
+      "hypotheses": "The maps have equal input and output dimension. The channel condition is enforced by the subsequent closure of products of Lindblad exponentials, which are completely positive and trace preserving.",
+      "nonvacuity": "The identity is a channel and is represented in every positive dimension by the identity matrix on the paired indices.",
+      "quantifiers": "The outer quantifier covers every natural dimension strictly greater than zero. The admissibility predicate subsequently ranges over every channel in that dimension.",
+      "scope_and_credit": "Caro and Graswald specify the equal-dimension channel space in the preliminaries. This clause carries that space into their endpoint question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The jump family may be empty, permitting purely Hamiltonian generators and the zero generator. The factorial denominator of the constant term is one.",
+      "clause": "lindblad-generators-and-exponentials",
+      "conclusion": "The generator equation determines a complex-linear endomorphism on the basis. The convergent power series with factorial denominators gives its exponential in each coordinate.",
+      "definitions": "The Hamiltonian term is the imaginary unit times the commutator with the Hamiltonian in the order printed in the paper. Each jump contributes the conjugated input minus half of the corresponding anticommutator.",
+      "dependencies": "The equivalence with semigroups of channels uses the finite-dimensional GKLS theorem and the standard matrix exponential series. The Lean target directly spells out the generator and series predicates.",
+      "hypotheses": "The Hamiltonian is self-adjoint and the jumps are arbitrary complex matrices. The finite-dimensional GKLS characterization gives exactly the generators of semigroups of quantum channels.",
+      "nonvacuity": "The zero Hamiltonian and an empty family give the zero generator whose exponential is the identity, so the generator and exponential predicates have witnesses.",
+      "quantifiers": "For each generator, the target requires a self-adjoint Hamiltonian and a finite family of jumps. The equation holds on every matrix unit and in every output coordinate.",
+      "scope_and_credit": "The paper credits Gorini, Kossakowski and Sudarshan and Lindblad for the GKLS characterization. Caro and Graswald use these generators for the channel criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The closed class includes singular limits of invertible products. No condition requires the limiting matrix to be invertible or the generator list to be nonempty.",
+      "clause": "closure-and-infinitesimal-divisibility",
+      "conclusion": "The target ranges over precisely the closed class of infinitesimally Markovian divisible channels. The class is contained in the channels because products and limits of quantum channels are channels.",
+      "definitions": "In finite dimension the maximum-entry norm and the paper’s matrix norm give the same closure. The non-strict tolerance is equivalent to a strict one by choosing half the requested tolerance.",
+      "dependencies": "The correspondence uses equivalence of norms on a finite-dimensional space, continuity of the exponential, and closure of complete positivity and trace preservation.",
+      "hypotheses": "Scaling a Lindblad generator by a positive reciprocal scales the Hamiltonian by that reciprocal and the jumps by its square root. Each exponent may therefore be split into arbitrarily small factors.",
+      "nonvacuity": "The empty list has identity product, also realized by the exponential of the zero generator, and witnesses nonemptiness at every positive tolerance.",
+      "quantifiers": "For every positive real tolerance, there is a finite list of generator exponentials controlling every matrix coordinate at once.",
+      "scope_and_credit": "Definition Three dot Two and the subsequent remarks justify the closure description. The paper attributes infinitesimal divisibility for quantum channels to Wolf and Cirac.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and repeated values occupy their own positions. Diagonalization applies even if the channel fails to be invertible.",
+      "clause": "ordered-singular-values",
+      "conclusion": "The predicate accepts exactly the ascending singular-value list. Distinct unitary bases or index bijections leave the sorted list of values unchanged.",
+      "definitions": "The matrix-unit basis is orthonormal for the Hilbert–Schmidt inner product. The conjugate transpose is the adjoint in that basis, and the singular values are the nonnegative square roots of the eigenvalues of the adjoint times the channel.",
+      "dependencies": "The correspondence uses the finite-dimensional spectral theorem and uniqueness of the ordered list of nonnegative square roots, including multiplicity.",
+      "hypotheses": "The list is nonnegative and nondecreasing. A square isometry is unitary, and the index bijection records every eigenvalue of the diagonal form with multiplicity.",
+      "nonvacuity": "A Hermitian positive semidefinite matrix has a unitary eigenbasis and nonnegative eigenvalues, so an ordered spectrum exists for every channel matrix.",
+      "quantifiers": "For every admitted channel the predicate tests every sorted spectrum on a finite index set with one position for each dimension of the matrix space.",
+      "scope_and_credit": "The ascending order convention is the one used by Caro and Graswald in the product bound. The Lean diagonalization specifies the same spectrum in coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The count zero selects the empty product, and a zero determinant remains in scope. The formulas require no division by a determinant or a singular value.",
+      "clause": "real-determinant-and-inequality",
+      "conclusion": "The target bounds the real determinant below by zero and above by the ascending prefix product. Paper indices start at one, so the first selected position corresponds to Lean index zero.",
+      "definitions": "The real number is tied to the complex matrix determinant by coercion equality. The finite product uses exactly those zero-based positions below the count.",
+      "dependencies": "Proposition Three dot Five supplies determinant nonnegativity for divisible channels. The Mathlib determinant and finite product encode the two sides of the inequality.",
+      "hypotheses": "The sole channel restriction is infinitesimal Markovian divisibility in the chosen dimension. Hermiticity preservation makes the determinant real by representing the map in a real Hermitian basis and complexifying it.",
+      "nonvacuity": "Complex coercion is injective, so there is only one possible real determinant witness when it exists. Each spectrum is realized by the spectral theorem.",
+      "quantifiers": "After choosing a count, the inequality must hold for every divisible channel and every witness of its sorted spectrum, with a real determinant for each channel.",
+      "scope_and_credit": "Caro and Graswald use this inequality as a necessary criterion for the divisible class. The paper credits Wolf and Cirac for determinant nonnegativity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension one has only the zero proper count. Its unique channel is the identity, whose determinant and empty product are both one.",
+      "clause": "proper-prefix-and-boundary",
+      "conclusion": "The strict upper bound excludes the full product from the optimization and keeps the empty prefix, so it cannot give a spurious maximum at full length.",
+      "definitions": "A proper prefix omits at least one singular value of the matrix. The full product is the modulus of the determinant, counted with multiplicity.",
+      "dependencies": "The finite index type has cardinality the square of the physical dimension. The full-product identity follows from the determinant of the adjoint times the matrix.",
+      "hypotheses": "The channel is infinitesimally Markovian divisible and hence has nonnegative determinant. The determinant comparison at full length would therefore be an identity.",
+      "nonvacuity": "Every positive dimension has a proper count candidate because zero is strictly below its squared dimension. Dimension one has an admissible witness at zero.",
+      "quantifiers": "Counts are natural numbers with a strict upper bound given by the dimension of the channel matrix. This represents exactly the specified nonnegative integer proper counts.",
+      "scope_and_credit": "Example Four dot Seventeen explicitly compares proper counts, which is the domain retained here. Its obstruction applies to larger proper counts in dimensions at least two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension one gives endpoint zero. In dimensions at least two the specific channel in Example Four dot Seventeen excludes every strictly larger proper count and satisfies the inequality at the endpoint.",
+      "clause": "greatest-endpoint",
+      "conclusion": "The endpoint is an affirmative proposition whose proof settles the largest proper count. A divisible channel violating the endpoint inequality in one dimension would refute it.",
+      "definitions": "The greatest-element predicate requires membership and the upper-bound property. The candidate is twice the physical dimension minus two, and for positive dimensions natural subtraction agrees with the specified count.",
+      "dependencies": "The corollary gives an already proved lower count and the example gives the upper limit. The registered probability-vector declaration concerns a separate mean-matrix estimate and supplies no proof at the channel endpoint.",
+      "hypotheses": "The optimization is over proper counts whose determinant criterion holds universally on the closed divisible class. The hypothesis imposes no extra condition on the jumps or channels.",
+      "nonvacuity": "The endpoint is a proper count in every positive dimension. The corollary provides a known admissible count and the one-dimensional boundary is attained by the empty prefix.",
+      "quantifiers": "In every positive dimension the proposed count must itself be admissible and must be at least every admissible count in that same dimension.",
+      "scope_and_credit": "Caro and Graswald ask in Section Five to close the product-count gap and identify this endpoint as conjecturally optimal in Remark Four dot Twenty. Their auxiliary strategy and detection questions are separate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e0a119ee5e245be2e0494a9d4ce9a7decd9bab7d194a024a802461978693609c",
+  "repository": "lean4human/L4H-20261211-074719-CB5D-OptimalDeterminantFactorCountForDivisibleQuantumChannels",
+  "reviewer_operation": "site-review-DP1LPKhOzGdySHf-11phLtPsa1nWO-etAJ2La7lsSsU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete channel endpoint question in Section Five and Remark Four dot Twenty is captured by the greatest admissible proper count in every positive dimension. The clauses account for the equal-dimension channel space, the Lindblad generators, the closed divisible class, the entire sorted spectrum, the real determinant and both inequalities, the strict restriction on the count, and membership plus maximality at the specified endpoint. Corollary Four dot Sixteen proves a lower admissible count, and Example Four dot Seventeen excludes every larger proper count than the proposed endpoint. These statements explain the gap and are credited to the authors. The generator norm and probability-vector questions have different quantifier domains. The detection and sufficient-criterion questions make different assertions about channels.",
+  "source_digest": "98d9ab0326f1dc46228299d2c609dd2fc1805730fbe55905ec8e920b07c913d9",
+  "target_id": "proposition"
+}
