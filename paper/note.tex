@@ -1,0 +1,184 @@
+% Mathesis LaTeX template for research papers and short notes.
+% Shared typography: A4, 11pt, one column, 1in margins, Latin Modern,
+% and a common counter for mathematical environments.
+% Replace the upper-case placeholders and adapt the sections to the argument.
+% There is no required page count, section count or coverage table.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={The sharp determinant factor count for divisible quantum channels},pdfauthor={Haobo Ma; The Omega Institute},pdfsubject={Quantum dynamics, CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% The title states the result and the question it answers.
+\title{The sharp determinant factor count for divisible quantum channels}
+\author{Haobo Ma\\\small \href{https://orcid.org/0009-0008-4944-977X}{0009-0008-4944-977X}
+\and The Omega Institute\\\small A project of ChronoAI Pte. Ltd., Singapore}
+\date{28 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+% State the question, principal result, exact scope and proof idea.
+% Mention formal verification here only when it is part of the contribution.
+Caro and Graswald asked for the optimal number of smallest singular values whose product bounds the determinant of an infinitesimally divisible quantum channel. We prove the cutoff is \(2d-2\) on \(d\times d\) matrices. The single-jump estimate uses the first two spectral moments, with a two-dimensional compression controlling the case of a dominant singular direction. Exterior powers transfer the estimate to products and limits of quantum semigroup channels. Rank-one amplitude damping shows sharpness. Lean verifies the result for the frozen generator, singular spectrum and closure definitions.
+\end{abstract}
+
+\section{Introduction}
+On \(M_d(\mathbb C)\) use the Hilbert--Schmidt inner product \(\langle X,Y\rangle=\operatorname{Tr}(X^*Y)\) and norm \(\|X\|_F\). The generator convention is
+\[
+G(X)=\mathrm i(XH-HX)+\sum_j\left(L_jXL_j^*-\tfrac12(L_j^*L_jX+XL_j^*L_j)\right),\qquad H=H^* .
+\]
+A divisible map here belongs to the closure of the finite products of \(\exp(G)\) for such generators. In finite dimension, entrywise and norm closure agree. Each exponential splits into arbitrarily many factors by rescaling its generator, so the closure is the infinitesimally divisible class at issue in \cite[Definition~3.2, Remark~3.3 and \S5]{cg}. This is also the convention of the frozen target \cite{frozen}.
+
+Caro and Graswald proved an earlier dimension-dependent bound and identified amplitude damping as the obstruction to exceeding \(2d-2\) \cite[Corollary~4.16 and Remark~4.17]{cg}. He obtained a single-singular-value exponent and a same-spectrum separation for divisibility \cite{he-sharp}. His product-test result applies to all completely positive trace-preserving maps at the earlier cutoff and leaves \(2d-2\) as an open endpoint \cite[Theorem~1 and \S4]{he-product}.
+
+\section{Main result}
+% State the theorem early and give its complete proof. Add lemmas, examples,
+% further sections and appendices where the mathematical argument needs them.
+
+\begin{theorem}\label{thm:main}
+Let \(d\ge1\) and let \(s_1\le\cdots\le s_{d^2}\) be the singular values of a divisible map \(T\). Then \(\det T\) is real and nonnegative and
+\[
+\det T\le\prod_{j=1}^{2d-2}s_j.
+\]
+Among integers \(0\le k<d^2\), the largest \(k\) for which \(\det T\le\prod_{j=1}^{k}s_j\) holds for every such \(T\) is \(2d-2\). The empty product is one.
+\end{theorem}
+
+\begin{proof}
+For a jump \(L\) write
+\[
+A_L(X)=L^*LX+XL^*L-LXL^*-L^*XL.
+\]
+It is the negative of twice the Hermitian part of the corresponding dissipator. Subtracting a scalar identity from \(L\) leaves \(A_L\) invariant. Lemma~\ref{lem:spectral} below shows that its largest \(k=2d-2\) eigenvalues have sum at most its trace. For \(d=1\) all the generators are zero, so the result holds directly.
+
+For \(d\ge2\), the lemma implies that the largest \(d^2-k\) eigenvalues of the Hermitian part of the single dissipator have sum at most zero. Sums of a fixed number of largest eigenvalues are subadditive by the Ky Fan variational formula. Since the Hamiltonian term is skew-Hermitian, the same bound holds for \(G\). The induced infinitesimal action on \(\bigwedge^{d^2-k} M_d(\mathbb C)\) has nonpositive Hermitian part. Indeed, for Hermitian \(G\) its eigenvalues are sums over distinct eigenvectors of \(G\), and the skew-Hermitian part contributes only a skew-Hermitian action. By differentiating the squared norm along its exponential, this exterior power of \(\exp(G)\) is a contraction. Multiplicativity and continuity give contraction for \(T\) as well. Its norm is the product of the largest \(d^2-k\) singular values.
+
+Each generator preserves Hermitian matrices, so its matrix in a complex basis of Hermitian matrices has real coefficients. Consequently \(\det\exp(G)=\exp(\operatorname{Tr}G)>0\). Products and limits give \(\det T\ge0\), and multiplying the complementary product bound by the smallest \(k\) singular values proves the claim even when some singular values vanish.
+
+To check sharpness take a jump \(L=uv^*\) for orthogonal unit vectors \(u,v\) and evolve for \(t>0\). Write \(a=e^{-t}\). In the span of \(vv^*,uu^*\) the channel has block \(\left(\begin{smallmatrix}a&0\\1-a&1\end{smallmatrix}\right)\). This block has singular values \(\sigma_-\sigma_+=a\) with \(\sigma_+>1\) and \(\sigma_-<\sqrt a\). The remaining singular values are \(2d-2\) copies of \(\sqrt a\), from off-diagonal units with one index equal to \(v\), and \(d^2-2d\) copies of one. For every \(2d-2<j<d^2\) the product of the smallest \(j\) is \(\det(T)/\sigma_+<\det T\), proving maximality.
+\end{proof}
+
+\section{The single-jump moment estimate}
+
+\begin{lemma}\label{lem:spectral}
+For traceless \(L\in M_d(\mathbb C)\) with \(d\ge2\), set \(h=2d\), \(N=\|L\|_F^2\), \(M=\operatorname{Tr}(A_L^2)\), and \(\lambda=\lambda_{\max}(A_L)\). At least one of
+\begin{equation}\label{eq:alternatives}
+(h-2)M\le (hN)^2,\qquad
+(h-3)(M-\lambda^2)\le(hN-\lambda)^2
+\end{equation}
+holds. In the second estimate the proof permits any spectral upper bound \(\lambda\ge\lambda_{\max}(A_L)\). For the actual maximum, the sum of the largest \(h-2\) eigenvalues is at most \(hN=\operatorname{Tr} A_L\).
+\end{lemma}
+
+Write \(Q=L^*L\), \(S=\operatorname{Tr}(Q^2)\), and \(\tau=|\operatorname{Tr}(L^2)|\). The trace of \(X\mapsto UXV\) is \(\operatorname{Tr}U\operatorname{Tr}V\). Its composition with \(X\mapsto CXD\) replaces the pair by \((UC,DV)\). Expanding \(A_L\) and using \(\operatorname{Tr} L=0\) gives
+\begin{equation}\label{eq:trace}
+\operatorname{Tr} A_L=hN,\qquad M=hS+4N^2+2\tau^2.
+\end{equation}
+We use \(S\le N^2\) and \(\tau\le N\), so \(\lambda\le\sqrt{h+6}\,N\le hN\) for the actual largest root. Applying Cauchy--Schwarz to the largest \(h-2\) roots in the first case of \eqref{eq:alternatives} yields the desired sum. In the second case apply it to the remaining \(h-3\) after removing \(\lambda\). In dimension two, \(S=N^2-2|\det L|^2\) and \(\operatorname{Tr}(L^2)=-2\det L\). Thus \(M=8N^2\) and the first estimate applies. The zero jump also satisfies the first estimate.
+
+\subsection{Dimensions at least four}
+
+Put \(P=\|L\|_{\mathrm{op}}^2\), \(e=N-P\). The remaining squared singular values sum to \(e\), giving \(S\le\min(PN,P^2+e^2)\). When \(P\le 703N/1000\), the minimum is at most \(7N^2/12\). To see this, use \(P\le N/2\) for the first term and the increase of \(P^2+(N-P)^2\) for \(P\ge N/2\) for the second. Hence
+\[
+(hN)^2-(h-2)M\ge N^2(h-8)(5h-18)/12\ge0.
+\]
+In the remaining range, \(e\le297N/1000\). Let \(v,u\) be right and left singular vectors with \(Lv=\sqrt P\,u\). Choose a two-dimensional space containing both vectors and compress \(L\) to \(B\) there. If they are collinear, extend their line to a plane. With \(m=d-2\), let \(L_0=B\oplus sI_m\), where \(s=-\operatorname{Tr}B/m\), and let \(E=L-L_0\), \(\delta=\|E\|_F^2\). The plane compression of \(E\) and the trace of its complementary compression both vanish. Thus \(\operatorname{Tr}(L_0E)=\operatorname{Tr}(L_0^*E)=0\). In particular \(N=N_0+\delta\), \(e=e_0+\delta\), with \(N_0=\|L_0\|_F^2\) and \(e_0=N_0-P\). The compression of \(A_L\) to the matrix space of the plane is \(A_B\) plus the anticommutator with a positive matrix, since the difference in compressing \(L^*L\) is the square of the block mapping out of the plane. Therefore \(\lambda\ge\lambda_B=\lambda_{\max}(A_B)\).
+
+For the baseline set \(\beta=\operatorname{Tr}B/2\), \(B_0=B-\beta I\), \(T=\|B_0\|_F^2\), \(Z=|\operatorname{Tr} B_0^2|\), \(X=2|\beta-s|^2\), and \(U=\sqrt{2T^2-Z^2}-T\). Then \(N_0=T+mX/(m+2)\) and \(0\le U\le T-Z\). A traceless complex \(2\times2\) matrix can be put in antidiagonal form by a unitary. Its Hermitian real and imaginary parts have Pauli vectors, and a common normal to these two real vectors makes both diagonal parts zero in the new basis. For entries \(a,b\) on the antidiagonal, \(A_{B_0}\) has diagonal-matrix-unit block \(\left(\begin{smallmatrix}2|b|^2&-T\\-T&2|a|^2\end{smallmatrix}\right)\) and off-diagonal-matrix-unit block with diagonal \(T\) and couplings of modulus \(2|ab|=Z\). Its spectrum is \(2T+U,-U,T+Z,T-Z\), so \(\lambda_B=2T+U\). This calculation also gives the plane formula \(\lambda_B=T+\sqrt{T^2+\|[B,B^*]\|_{\mathrm{op}}^2}\).
+
+For each complementary coordinate the two cross spaces of \(A_{L_0}\) have the two eigenvalues of \((B-sI)^*(B-sI)\). Their sum is \(T+X\), while their squared sum is at most \((T+X)^2-(X-Z)^2/2\) since \(2|\det(B-sI)|\ge|X-Z|\). The complement itself contributes only zero eigenvalues. Let
+\[
+F_N(x,M)=(hN-x)^2-(h-3)(M-x^2),\qquad M_0=\operatorname{Tr}(A_{L_0}^2).
+\]
+Removing \(\lambda_B\) leaves sum \(2m(T+X)+2T-U\) and squared sum at most \(2m(T+X)^2-m(X-Z)^2+2T^2+2Z^2+U^2\). Expansion using \(U^2+2TU=T^2-Z^2\) gives
+\[
+F_{N_0}(\lambda_B,M_0)\ge m(2m-1)(X-Z)^2+4m(T-Z-U)X+2U^2.
+\]
+Let \(\kappa=h/(h-2)\), \(x_0=\max(\lambda_B,\kappa N_0)\). This minimizes \(F_{N_0}(x,M_0)\) for \(x\ge\lambda_B\). If the minimum moves to \(\kappa N_0\), the positive displacement is \(m(X-T)/(m+1)-U\). The decrease in the quadratic is bounded by \(2m^2(X-T)^2/(m+1)\le m(2m-1)(X-Z)^2\), using \(X>T\ge Z\) and \(m\ge2\). Consequently \(F_{N_0}(x_0,M_0)\ge0\).
+
+In left and right singular bases with first vectors \(u\) and \(v\), remove the first row and column of \(L\) and \(L_0\). The resulting matrices are \(R_0+E\) and \(R_0=\operatorname{diag}(r,sI_m)\). Here the reduced \(E\) has its \(r\) entry zero and complementary trace zero. Thus \(S-S_0=f(1)-f(0)\) for \(f(t)=\operatorname{Tr}[(R_t^*R_t)^2]\), \(R_t=R_0+tE\), and \(f'(0)=0\). With \(a_t=\|R_t^*E\|_F^2\), \(b_t=\|R_tE^*\|_F^2\), differentiation yields
+\[
+f''(t)=4\big(a_t+b_t+\operatorname{Re}\operatorname{Tr}[(R_t^*E)^2]\big)\le6(a_t+b_t).
+\]
+The absolute trace term is at most \(\min(a_t,b_t)\) by Cauchy--Schwarz and cyclicity. Let \(S_r\) and \(S_c\) swap the row and column indices, respectively, on the tensor product of two matrix spaces. The product \((I-S_r)(I-S_c)\) is positive because the two self-adjoint swaps commute. On \(R_t\otimes E\), its quadratic form gives \(a_t+b_t\le\|R_t\|_F^2\delta+|\langle R_t,E\rangle|^2=e_0\delta+2t^2\delta^2\). Integrating against \(1-t\) on \([0,1]\) proves \(S-S_0\le3e_0\delta+\delta^2\). Also \(\tau\le\tau_0+\delta\) for \(\tau_0=|\operatorname{Tr} L_0^2|\), so
+\[
+M-M_0\le(3he_0+8N_0+4\tau_0)\delta+(h+6)\delta^2.
+\]
+
+To see that the perturbation preserves the second estimate in \eqref{eq:alternatives}, let \(x_1=\max(\lambda_B,\kappa N)\) and choose \(\alpha\) with
+\[
+2h^2N_0-2hx_0-(h-3)(8N_0+4\tau_0)\ge\alpha N_0.
+\]
+On expanding \(F_N(x_1,M)-F_{N_0}(x_0,M_0)\), the terms in \(y=x_1-x_0\ge0\) are bounded below by \((h-2)y^2-2h\delta y\ge-h^2\delta^2/(h-2)\), since \((h-2)x_0\ge hN_0\). The full lower bound is
+\[
+\big(\alpha N-3h(h-3)e\big)\delta
++\left(-\alpha+3h(h-3)+18-3h-\frac{h^2}{h-2}\right)\delta^2.
+\]
+For \(h\ge10\), \(x_0\le cN_0\) with \(c=1+\sqrt2\), and \(\tau_0\le N_0\), so take \(\alpha=2h^2-2hc-12(h-3)\). Since \(e\le3N/10\), the linear coefficient is nonnegative by \((11/10)h^2-(93/10+2c)h+36>0\) for \(h\ge10\). The quadratic coefficient is \(h^2+2hc-18-h^2/(h-2)>0\). For \(h=8\), using \(\tau_0\le Z+N_0-T\) gives
+\[
+16\lambda_B+20\tau_0\le20N_0-4T+16\sqrt{2T^2-Z^2}+20Z
+\le(16+2\sqrt{328})N_0 .
+\]
+The last inequality is Cauchy--Schwarz in two coordinates and \(T\le N_0\). The same bound holds with \(x_0\) in place of \(\lambda_B\) when \(x_0=\kappa N_0\), by \(\tau_0\le N_0\). Taking \(\alpha=72-2\sqrt{328}\) makes both coefficients nonnegative for \(e\le297N/1000\). This proves \(F_N(x_1,M)\ge0\), and \(F_N(\lambda,M)\ge F_N(x_1,M)\) because \(\lambda\ge\lambda_B\).
+
+\subsection{Dimension three}
+
+Write \(L=B+\mathrm i C\) with \(B,C\) traceless Hermitian. Polarizing \(\operatorname{Tr} H^4=(\operatorname{Tr}H^2)^2/2\) for traceless Hermitian \(3\times3\) matrices gives
+\[
+\mathcal E=(M-9N^2)/4=2\|[B,C]\|_F^2-3\big(\|B\|_F^2\|C\|_F^2-(\operatorname{Tr} BC)^2\big).
+\]
+In detail, the coefficient of \(t^2\) for \(H=B+tC\) gives \(4\operatorname{Tr}(B^2C^2)+2\operatorname{Tr}(BCBC)=\|B\|_F^2\|C\|_F^2+2(\operatorname{Tr}BC)^2\). Also \(\|[B,C]\|_F^2=2\operatorname{Tr}(B^2C^2)-2\operatorname{Tr}(BCBC)\), and \(S=\operatorname{Tr}[(B^2+C^2)^2]+\|[B,C]\|_F^2\). These identities substituted in \eqref{eq:trace} give the formula. When \(\mathcal E\le0\), the first moment budget applies. Otherwise \(F_N(\lambda,M)=4(\lambda-3N/2)^2-12\mathcal E\), so we show \(\lambda\ge 3N/2+\sqrt{3\mathcal E}\).
+
+Multiplication of \(L\) by a phase rotates \((B,C)\) while preserving \(A_L\). Consider their real \(2\times2\) Gram matrix. If its smaller eigenvalue is at least half the larger, choose a phase with \(\det B=0\), which exists by continuity since opposite phases reverse the determinant. In this case every phase has \(B\ne0\), and after a common rescaling \(\|B\|_F^2=1\) and \(\|C\|_F^2\le2\). Then \(B\) has ordered diagonal \((1,0,-1)/\sqrt2\) in an eigenbasis. Split \(\|C\|_F^2=t+z+v+w\) into its diagonal component parallel to \(B\), its perpendicular diagonal component, the squared mass on the off-diagonal pair joining the extreme eigenvalues, and the remaining off-diagonal mass. Substitution gives \(\mathcal E=v-2w-3z\). The plane of the two extreme eigenvectors has centered squared norm \(T=1+t+v\) and commutator operator norm squared \(4v\). The plane formula and compression inequality yield \(\lambda\ge T+\sqrt{T^2+4v}\). Since \(N=T+w+z\), it suffices that
+\[
+\sqrt{(1+v)^2+4v}-(1+v)/2\ge \tfrac32(w+z)+\sqrt{3(v-2w-3z)}.
+\]
+We used that \(\sqrt{T^2+4v}-T/2\) is increasing for \(T\ge1+v\) by \(3T^2\ge4v\). For \(v\le4/3\), the right hand side is at most \(\sqrt{3v}\), by maximizing \(3s/2+\sqrt{3(v-2s)}\) over \(0\le s\le v/2\). The required square comparison has difference \((\sqrt3(1+v)/2-\sqrt v)^2\). For \(4/3\le v\le2\) the maximum is \(1+3v/4\), and the square comparison has difference \(9(10/3-v)(v-2/3)/16\).
+
+If the smaller Gram eigenvalue is at most half the larger, use the principal-axis phase and rescale to \(\operatorname{Tr}BC=0\), \(\|B\|_F^2=1\), and \(\|C\|_F^2\le1/2\). Let \(R\) be the largest squared eigenvalue difference of \(B\). The three squared differences sum to 3, and the sum of the two smaller ones is at most \(R\). Hence \(3/2\le R\le2\), with the upper bound by Cauchy--Schwarz. Set \(g=2R-3\), let \(v\) be the squared off-diagonal mass on the pair attaining \(R\), and write \(w=\|C\|_F^2-v\). The coefficient of any other off-diagonal pair in \(\mathcal E\) is at most \(-g\), since each other difference squared is at most \(3-R\). For diagonal mass the coefficient is \(-3\). Thus \(\mathcal E\le g(v-w)\), so \(a=v-w>0\) when \(\mathcal E>0\), and completing a square gives
+\[
+3N/2+\sqrt{3\mathcal E}\le3/2+3v-3a/2+\sqrt{3ga}\le R+3v.
+\]
+On the plane of the extreme eigenvectors the centered norm squared is at least \(R/2+v\) and the commutator norm squared is \(2Rv\). Compression yields \(\lambda\ge R/2+v+\sqrt{(R/2+v)^2+2Rv}\ge R+3v\), where the final squared difference is \(v(R-3v)\ge0\) by \(v\le1/2\). This completes both phase cases and the proof of Lemma~\ref{lem:spectral}.
+
+\section{Verification and contributions}
+
+Haobo Ma used Lean4Human to run Codex GPT-6 and the Heca research agents (Codex gpt-6.3-astra) on the problem. Codex developed and assembled the proof and drafted this note with lean4human-auto and lean4human-pr-paper 2.18.9. The paper-verification agent developed the three-dimensional bridge and the high-dimensional residual and frame estimates and independently replayed the first complete source revision. The quantum-proof agent developed the formal amplitude-damping calculation. The Omega Institute, a project of ChronoAI Pte. Ltd., contributed the research workflow that enabled these formal estimates and the independent verification.
+
+The fixed Lean 4.35.0 build checks \texttt{wishpool\_solution : wishpool\_target\_prop} with the standard Lean axioms \cite{lean}. Mathesis verified the exact frozen proposition, and Lean4Human recorded the first accepted solution for proof PR 3 \cite{receipt}. The authors are responsible for the note and its corrections, which can be raised at the topic repository or with the corresponding author (GitHub \texttt{ElonSG}).
+
+\begin{thebibliography}{9}
+% Give checked bibliographic details. Use an actual DOI/arXiv identifier when
+% available, or an ISBN/stable URL with an entry number or version as needed.
+% OEIS entries, MathOverflow questions and problem collections may use URLs.
+\bibitem{cg} M. C. Caro and B. Graswald, \emph{Necessary criteria for Markovian divisibility of linear maps}, J. Math. Phys. 62, 042203 (2021). \href{https://arxiv.org/pdf/2009.06666v3}{arXiv:2009.06666v3}.
+\bibitem{he-sharp} Z. He, \emph{Sharp spectral bounds and the limits of spectral tests for Markovian channel divisibility}, \href{https://worldresearchstate.com/research/papers/WRS-P000865/v/1/paper.pdf}{WRS-P000865-v1} (2026).
+\bibitem{he-product} Z. He, \emph{The Caro--Graswald product test adds no positive-determinant channel exclusion}, \href{https://worldresearchstate.com/research/papers/WRS-P004151/v/1/paper.pdf}{WRS-P004151-v1} (2026).
+\bibitem{frozen} Lean4Human, \href{https://github.com/lean4human/L4H-20261211-074719-CB5D-OptimalDeterminantFactorCountForDivisibleQuantumChannels/blob/6ca45ba0ee3e0997b5be1ba8152382b06e39584b/lean/targets/proposition/Target.lean}{Frozen CB5D target}.
+\bibitem{lean} \href{https://github.com/ElonSG/L4H-20261211-074719-CB5D-OptimalDeterminantFactorCountForDivisibleQuantumChannels/tree/310d7300fc34bbcc7314f37c635e00e40e7e787a/lean/proofs/proposition}{CB5D Lean proof, fixed revision}.
+\bibitem{receipt} Lean4Human, \href{https://lean4human.org/problems/L4H-20261211-074719-CB5D-OptimalDeterminantFactorCountForDivisibleQuantumChannels}{CB5D first-solution record} and \href{https://github.com/lean4human/L4H-20261211-074719-CB5D-OptimalDeterminantFactorCountForDivisibleQuantumChannels/commit/9f8acadbf0cd09d44bf4b23b89ee595aace1bde0}{protected proof merge}.
+\end{thebibliography}
+% Alternatively replace the thebibliography environment above with BibTeX:
+% \bibliographystyle{amsplain}
+% \bibliography{references}
+
+\smallskip
+% Our short notes use CC BY 4.0. For other manuscripts, use the authors'
+% actual approved licence and update the PDF metadata above accordingly.
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and The Omega Institute.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
+% Lean4Human-Zenodo-v1 {"title":"The sharp determinant factor count for divisible quantum channels","abstract":"Caro and Graswald asked for the optimal number of smallest singular values whose product bounds the determinant of an infinitesimally divisible quantum channel. We prove the cutoff is 2d-2 on d by d matrices. The single-jump estimate uses the first two spectral moments, with a two-dimensional compression controlling the case of a dominant singular direction. Exterior powers transfer the estimate to products and limits of quantum semigroup channels. Rank-one amplitude damping shows sharpness. Lean verifies the result for the frozen generator, singular spectrum and closure definitions.","authors":[{"given":"Haobo","family":"Ma","orcid":"0009-0008-4944-977X","contribution":"Used Lean4Human with Codex GPT-6 and the Heca research agents to develop, formalize and check the sharp determinant bound."}],"project_contribution":"The Omega Institute contributed the agent workflow that developed the three-dimensional bridge, the high-dimensional residual and frame estimates and the amplitude-damping witness, and independently replayed the complete proof.","ai_use":"Codex GPT-6 developed and assembled the Lean proof and drafted the note with lean4human-auto and lean4human-pr-paper 2.18.9. Heca research agents running Codex gpt-6.3-astra developed auxiliary proofs, supplied the formal witness and independently rebuilt the initial complete revision."}
