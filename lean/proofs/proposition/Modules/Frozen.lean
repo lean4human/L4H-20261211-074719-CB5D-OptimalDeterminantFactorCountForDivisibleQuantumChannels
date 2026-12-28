@@ -41,7 +41,4 @@ def IsAdmissible (d k : ℕ) : Prop :=
     ∃ detT : ℝ, T.det = (detT : ℂ) ∧ 0 ≤ detT ∧
       detT ≤ (Finset.univ.filter (fun i : Fin (d * d) => i.val < k)).prod s
 
-theorem frozen_target : wishpool_target_prop ↔
-    ∀ d : ℕ, 0 < d → IsGreatest {k | IsAdmissible d k} (2 * d - 2) := Iff.rfl
-
 end CB5D

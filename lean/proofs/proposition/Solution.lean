@@ -6,7 +6,7 @@ import DimensionHigh
 import Sharpness
 
 theorem wishpool_solution : wishpool_target_prop := by
-  apply CB5D.frozen_target.mpr
+  change ∀ d : ℕ, 0 < d → IsGreatest {k | CB5D.IsAdmissible d k} (2 * d - 2)
   intro d hd
   by_cases h₁ : d = 1
   · subst d
